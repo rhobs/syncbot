@@ -242,7 +242,7 @@ jobs:
         id: pr
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
         with:
-          app-id: ${{ secrets.pr-app-id }}
+          client-id: ${{ secrets.pr-app-id }}
           private-key: ${{ secrets.pr-app-private-key }}
           owner: ${{ steps.org.outputs.downstream }}
       - name: Get app token for repository cloning
@@ -250,7 +250,7 @@ jobs:
         id: cloner
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
         with:
-          app-id: ${{ secrets.cloner-app-id }}
+          client-id: ${{ secrets.cloner-app-id }}
           private-key: ${{ secrets.cloner-app-private-key }}
           owner: ${{ steps.org.outputs.sandbox }}
       - name: Create Pull Request

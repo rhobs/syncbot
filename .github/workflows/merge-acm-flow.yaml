@@ -18,7 +18,7 @@ on:
       downstream-branch:
         description: Downstream branch to create PR
         required: false
-        default: release-5.0
+        default: release-5.1
         type: string
       sandbox:
         description: Sandbox repo path in owner/repo format. Used as a base to create PR against downstream.
@@ -211,7 +211,7 @@ jobs:
         id: pr
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.pr-app-id }}
+          client-id: ${{ secrets.pr-app-id }}
           private-key: ${{ secrets.pr-app-private-key }}
           owner: ${{ steps.org.outputs.downstream }}
       - name: Get app token for repository cloning
@@ -219,7 +219,7 @@ jobs:
         id: cloner
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.cloner-app-id }}
+          client-id: ${{ secrets.cloner-app-id }}
           private-key: ${{ secrets.cloner-app-private-key }}
           owner: ${{ steps.org.outputs.sandbox }}
       - name: Create Pull Request
