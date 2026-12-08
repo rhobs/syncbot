@@ -57,14 +57,14 @@ jobs:
       id: pr
       uses: actions/create-github-app-token@v3
       with:
-        app-id: ${{ secrets.pr-app-id }}
+        client-id: ${{ secrets.pr-app-id }}
         private-key: ${{ secrets.pr-app-private-key }}
         owner: openshift
     - name: Get app token for repository cloning
       id: cloner
       uses: actions/create-github-app-token@v3
       with:
-        app-id: ${{ secrets.cloner-app-id }}
+        client-id: ${{ secrets.cloner-app-id }}
         private-key: ${{ secrets.cloner-app-private-key }}
         owner: rhobs
     - name: Find branch name
