@@ -20,8 +20,6 @@ jobs:
       upstream: kubernetes/kube-state-metrics
       downstream: stolostron/kube-state-metrics
       sandbox: rhobs/acm-kube-state-metrics
-      restore-upstream: >-
-        CHANGELOG.md
       restore-downstream: >-
         OWNERS
         docs
